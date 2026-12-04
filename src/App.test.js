@@ -13,7 +13,7 @@ test('renders Steven’s portfolio introduction', () => {
   expect(screen.queryByText(/^Shanghai and Hanoi$/i)).not.toBeInTheDocument();
   expect(screen.getByRole('button', { name: /shanghai/i })).toBeInTheDocument();
   expect(screen.getByText(/Conscious: Better Spending App/i)).toBeInTheDocument();
-  expect(screen.getByText(/Co-Founder & Developer · May 2026 — Present/i)).toBeInTheDocument();
+  expect(screen.getByText(/iOS Developer · May 2026 — Present/i)).toBeInTheDocument();
   expect(screen.getByRole('link', { name: /open Conscious: Better Spending App/i })).toHaveAttribute('href', 'https://apps.apple.com/us/app/conscious-better-spending/id6778949105');
   expect(screen.getByText(/Urban Mobility & Emissions Digital Twin/i)).toBeInTheDocument();
   expect(screen.getByText(/Simulation & Policy Analyst · Jan 2026/i)).toBeInTheDocument();

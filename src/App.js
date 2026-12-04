@@ -54,9 +54,9 @@ const projects = [
   {
     title: 'Conscious: Better Spending App',
     type: 'iOS product · App Store',
-    role: 'Co-Founder & Developer',
+    role: 'iOS Developer',
     period: 'May 2026 — Present',
-    description: 'A budgeting app shipped to the App Store, owned from architecture through deployment: transactions, budgets, and recurring expenses on a SwiftData persistence layer, with Swift Charts analytics that surface spending patterns.',
+    description: 'A budgeting app built end to end, from architecture through App Store release: transactions, budgets, and recurring expenses on a SwiftData persistence layer, with Swift Charts analytics that surface spending patterns.',
     tags: ['Swift', 'SwiftUI', 'SwiftData', 'Swift Charts'],
     links: [{ kind: 'appstore', href: 'https://apps.apple.com/us/app/conscious-better-spending/id6778949105' }],
   },
