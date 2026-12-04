@@ -1,0 +1,48 @@
+/* Hidden friends: peek up from the bottom edge of a section */
+.has-peek { position: relative; }
+.peek { position: absolute; z-index: 3; bottom: 0; width: 74px; }
+.peek-window { height: 66px; overflow: hidden; }
+.peek-char { width: 100%; padding: 0; display: block; border: 0; background: none; cursor: pointer; transform: translateY(40%); transition: transform .4s var(--ease-out); animation: peek-idle 11s var(--ease-out) infinite; animation-delay: var(--peek-delay, 3s); }
+.peek-char svg { width: 100%; height: auto; display: block; }
+.peek-char:focus-visible { outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .peek-char:hover { transform: translateY(20%); animation-play-state: paused; } }
+.peek.is-open .peek-char { transform: translateY(4%); animation: none; }
+.peek.is-open .friend-eye { animation: friend-blink 2.4s infinite; transform-box: fill-box; transform-origin: center; }
+
+.peek--chihuahua.is-open .peek-char svg { animation: pup-shiver .09s linear infinite; }
+@keyframes pup-shiver { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(1px); } }
+
+/* Every so often a friend sneaks a look, then ducks back down */
+@keyframes peek-idle {
+  0%, 86%, 100% { transform: translateY(40%); }
+  90%, 94% { transform: translateY(22%); }
+}
+@keyframes friend-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.15); } }
+
+.peek-bubble { position: absolute; bottom: 66px; left: 50%; width: max-content; max-width: 220px; padding: 10px 13px; color: var(--ink); font-size: .78rem; font-weight: 620; line-height: 1.35; border-radius: 14px; background: #fff; box-shadow: 0 14px 34px rgba(30,30,26,.18); opacity: 0; pointer-events: none; transform: translate(-50%, 6px) scale(.94); transform-origin: bottom center; transition: opacity .2s var(--ease-out), transform .25s var(--ease-out); }
+.peek-bubble:empty { padding: 0; }
+.peek-bubble::after { content: ''; position: absolute; left: calc(50% - 6px); bottom: -6px; width: 12px; height: 12px; border-radius: 2px; background: #fff; transform: rotate(45deg); }
+.peek-bubble small { margin-top: 4px; display: block; color: var(--accent-dark); font-size: .64rem; font-weight: 720; letter-spacing: .06em; text-transform: uppercase; }
+.peek.is-open .peek-bubble { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.peek--right .peek-bubble { left: auto; right: 0; transform: translateY(6px) scale(.94); transform-origin: bottom right; }
+.peek--right .peek-bubble::after { left: auto; right: 31px; }
+.peek--right.is-open .peek-bubble { transform: none; }
+.peek--left .peek-bubble { left: 0; transform: translateY(6px) scale(.94); transform-origin: bottom left; }
+.peek--left .peek-bubble::after { left: 31px; }
+.peek--left.is-open .peek-bubble { transform: none; }
+
+/* 404 page */
+.nf { --accent: #5b61c9; --accent-dark: #484da7; min-height: 100svh; padding: 48px 16px; display: grid; place-items: center; overflow: hidden; text-align: center; background: radial-gradient(circle at 10% 20%, rgba(165,176,232,.3), transparent 32%), radial-gradient(circle at 88% 82%, rgba(221,180,139,.28), transparent 30%), linear-gradient(145deg, #faf9f5, #efede4); }
+.nf-inner { width: min(680px, 100%); }
+.nf-meme { position: relative; width: fit-content; margin: 0 auto 26px; }
+.nf-meme img { width: clamp(130px, 30vw, 170px); height: auto; border: 5px solid #fff; border-radius: 22px; background: #d9d7ce; box-shadow: 0 22px 55px rgba(44,45,40,.18); transform: rotate(-2.5deg); }
+.nf-meme .nf-code { position: absolute; right: -58px; bottom: -14px; padding: 4px 14px 8px; font-size: clamp(2.6rem, 9vw, 3.6rem); border-radius: 16px; background: #fff; box-shadow: 0 14px 34px rgba(44,45,40,.14); transform: rotate(4deg); }
+.nf-code { margin: 0; color: var(--accent); font-family: "Iowan Old Style", "Palatino Linotype", Georgia, serif; font-size: clamp(4.5rem, 16vw, 8rem); line-height: .9; letter-spacing: -.04em; }
+.nf h1 { margin: 14px 0 0; font-size: clamp(1.9rem, 5.4vw, 3.3rem); line-height: 1.02; font-weight: 580; letter-spacing: -.05em; text-wrap: balance; }
+.nf-sub { max-width: 500px; margin: 18px auto 0; color: var(--muted); font-size: 1rem; line-height: 1.6; text-wrap: pretty; }
+.nf-path { padding: 2px 8px; color: var(--ink); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: .88em; word-break: break-all; border-radius: 7px; background: rgba(28,30,27,.07); }
+.nf-actions { margin-top: 28px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .peek-char, .peek-char svg, .peek.is-open .friend-eye { animation: none !important; }
+}
